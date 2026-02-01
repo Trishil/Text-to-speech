@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📖 File Narration App - Listen to Your Documents</title>
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- External Libraries -->
+    <!-- Mammoth.js for DOCX extraction -->
+    <script src="https://cdn.jsdelivr.net/npm/mammoth@1.6.0/mammoth.browser.min.js"></script>
+    
+    <!-- PDF.js for PDF extraction -->
+    <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+    <script>
+        // Configure PDF.js worker
+        if (typeof pdfjsLib !== 'undefined') {
+            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="app-header">
+            <h1>📖 File Narration App</h1>
+            <p>Listen to Your Documents</p>
+        </header>
+
+        <!-- Upload Section -->
+        <section class="upload-section">
+            <h2>Upload Document</h2>
+            <div id="upload-area" class="upload-area">
+                <div class="upload-icon">📁</div>
+                <p>Drag & Drop your file here</p>
+                <p class="upload-subtext">or click to browse</p>
+                <div class="supported-formats">
+                    <span>📄 .DOCX</span>
+                    <span>📕 .PDF</span>
+                    <span>📝 .TXT</span>
+                    <span>📋 .MD</span>
+                </div>
+            </div>
+            <input type="file" id="file-input" accept=".txt,.md,.docx,.pdf" hidden>
+        </section>
+
+        <!-- File Info -->
+        <section id="file-info" class="file-info">
+            <div class="file-details">
+                <div class="file-detail">
+                    <span class="detail-label">File Name:</span>
+                    <span id="file-name" class="detail-value">-</span>
+                </div>
+                <div class="file-detail">
+                    <span class="detail-label">File Size:</span>
+                    <span id="file-size" class="detail-value">-</span>
+                </div>
+                <div class="file-detail">
+                    <span class="detail-label">File Type:</span>
+                    <span id="file-type" class="detail-value">-</span>
+                </div>
+                <div class="file-detail">
+                    <span class="detail-label">Status:</span>
+                    <span id="file-status" class="status-badge processing">⏳ Processing...</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Text Display -->
+        <section class="text-section">
+            <h2>Extracted Text</h2>
+            <div id="text-display" class="text-display">
+                <p class="placeholder-text">Your document text will appear here...</p>
+            </div>
+        </section>
+
+        <!-- Controls Section -->
+        <section id="controls-container" class="controls-section">
+            <!-- Player Controls -->
+            <div class="player-controls">
+                <button id="play-btn" class="control-btn primary" disabled>
+                    <span class="play-icon">▶️</span>
+                </button>
+                <button id="pause-btn" class="control-btn" disabled>
+                    <span>⏸️ Pause</span>
+                </button>
+                <button id="stop-btn" class="control-btn" disabled>
+                    <span>⏹️ Stop</span>
+                </button>
+                <div class="time-display">
+                    <span id="time-estimate">⏱️ --:-- remaining</span>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+                <span id="progress-text" class="progress-text">0%</span>
+            </div>
+
+            <!-- Settings -->
+            <div class="settings-grid">
+                <!-- Voice Selection -->
+                <div class="setting-group">
+                    <label for="voice-select" class="setting-label">Voice:</label>
+                    <select id="voice-select" class="setting-control">
+                        <option>Loading voices...</option>
+                    </select>
+                </div>
+
+                <!-- Speed Control -->
+                <div class="setting-group">
+                    <label for="speed-slider" class="setting-label">Speed:</label>
+                    <div class="slider-container">
+                        <input type="range" id="speed-slider" class="setting-slider" 
+                               min="0.5" max="2.0" step="0.1" value="1.0">
+                        <span id="speed-value" class="slider-value">1.0x</span>
+                    </div>
+                </div>
+
+                <!-- Volume Control -->
+                <div class="setting-group">
+                    <label for="volume-slider" class="setting-label">Volume:</label>
+                    <div class="slider-container">
+                        <input type="range" id="volume-slider" class="setting-slider" 
+                               min="0" max="1" step="0.1" value="1.0">
+                        <span id="volume-value" class="slider-value">100%</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- JavaScript Modules -->
+    <script src="text-extractors.js"></script>
+    <script src="speech-engine.js"></script>
+    <script src="file-handler.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
